@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-02T10:45:27.265734+00:00",
+ "updated": "2026-12-02T11:37:15.970431+00:00",
  "ma_period": 44,
  "ma_type": "SMA",
  "near_pct": 2,
  "buy_max_pct": 5,
  "universe": "NSE + BSE",
- "bse_updated": "2026-12-02T10:30:50.649787+00:00",
+ "bse_updated": "2026-12-02T11:37:15.970435+00:00",
  "cloud": {
   "redis": true,
   "users": 2,
@@ -19,52 +19,16 @@
   }
  },
  "health": {
-  "run_at": "2026-12-02T10:45:27.263283+00:00",
+  "run_at": "2026-12-02T11:37:15.970398+00:00",
   "price_date": "2026-12-02",
   "source": "intraday",
-  "scanned": 1504,
-  "skipped": 0,
-  "checked": 0,
-  "corrected": 0,
-  "xcheck": {
-   "date": "2026-12-01",
-   "pairs": 1301,
-   "mismatch": 78,
-   "worst": [
-    {
-     "symbol": "DOLLEX",
-     "nse": 40.09,
-     "bse": 36.56,
-     "diff_pct": 9.66
-    },
-    {
-     "symbol": "FILATFASH",
-     "nse": 0.16,
-     "bse": 0.17,
-     "diff_pct": 5.88
-    },
-    {
-     "symbol": "VIRTUALG",
-     "nse": 0.39,
-     "bse": 0.4,
-     "diff_pct": 2.5
-    },
-    {
-     "symbol": "TPHQ",
-     "nse": 0.45,
-     "bse": 0.46,
-     "diff_pct": 2.17
-    },
-    {
-     "symbol": "VIVIDHA",
-     "nse": 0.47,
-     "bse": 0.48,
-     "diff_pct": 2.08
-    }
-   ]
-  }
+  "scanned": 1728,
+  "skipped": 7,
+  "checked": 186,
+  "corrected": 16,
+  "xcheck": null
  },
- "fetch_secs": 18,
+ "fetch_secs": 38,
  "price_date": "2026-12-02",
  "scan": {
   "NSE": {
@@ -78,306 +42,323 @@
    "rejected_after_download": {
     "low_volume": 310,
     "not_near_average": 766,
-    "short_history": 37,
+    "short_history": 38,
     "low_price": 5
    },
-   "signals": 386
+   "signals": 385
   },
   "BSE": {
-   "listed": null,
-   "dropped_before_download": {},
-   "downloaded": 0,
-   "rejected_after_download": {},
-   "signals": 17
+   "listed": 1792,
+   "dropped_before_download": {
+    "low_price": 1057,
+    "low_volume": 504
+   },
+   "downloaded": 224,
+   "rejected_after_download": {
+    "not_near_average": 42,
+    "short_history": 23,
+    "low_volume": 134,
+    "low_price": 7
+   },
+   "signals": 18
   }
  },
  "prefilter": {
   "info": {
    "NSE": "2026-12-01",
-   "BSE": "2026-12-01"
+   "BSE": "2026-12-02"
   },
-  "before": 2429,
-  "after": 1504,
+  "before": 4221,
+  "after": 1735,
   "listed": {
-   "NSE": 2429
+   "NSE": 2429,
+   "BSE": 1792
   },
   "dropped": {
    "NSE": {
     "low_volume": 450,
     "low_price": 470,
     "no_trade_latest_day": 5
+   },
+   "BSE": {
+    "low_price": 1057,
+    "low_volume": 504
    }
+  },
+  "bse_name_retry": {
+   "tried": 208,
+   "recovered": 185
   }
  },
  "price_check": {
-  "checked": 0,
+  "checked": 186,
   "mismatch": 0,
-  "added": 0,
+  "added": 16,
   "date": {
    "NSE": "2026-12-01",
-   "BSE": "2026-12-01"
+   "BSE": "2026-12-02"
   }
  },
  "bse_stats": {
-  "listed": 243,
-  "priced": 235,
-  "signals": 17,
-  "skipped": 8,
+  "listed": 231,
+  "priced": 224,
+  "signals": 18,
+  "skipped": 7,
   "rejected": {
-   "not_near_average": 43,
-   "short_history": 30,
-   "low_volume": 140,
-   "low_price": 5
+   "not_near_average": 42,
+   "short_history": 23,
+   "low_volume": 134,
+   "low_price": 7
   }
  },
  "bse_error": null,
  "market_liq": {
   "date": "2026-12-02",
-  "today_cr": 105267,
-  "avg20_cr": 121679,
+  "today_cr": 105257,
+  "avg20_cr": 121669,
   "ratio": 0.87,
   "pct1y": 42,
-  "shares": 1504,
+  "shares": 1503,
   "last60": [
    [
     "2026-09-03",
-    99120
+    99036
    ],
    [
     "2026-09-04",
-    105433
+    105399
    ],
    [
     "2026-09-07",
-    89622
+    89592
    ],
    [
     "2026-09-08",
-    98280
+    98247
    ],
    [
     "2026-09-09",
-    110630
+    110621
    ],
    [
     "2026-09-10",
-    94091
+    94046
    ],
    [
     "2026-09-11",
-    103415
+    103405
    ],
    [
     "2026-09-15",
-    103340
+    103328
    ],
    [
     "2026-09-16",
-    101800
+    101785
    ],
    [
     "2026-09-17",
-    90949
+    90938
    ],
    [
     "2026-09-18",
-    134555
+    134544
    ],
    [
     "2026-09-21",
-    93006
+    92997
    ],
    [
     "2026-09-22",
-    94806
+    94792
    ],
    [
     "2026-09-23",
-    97987
+    97964
    ],
    [
     "2026-09-24",
-    101635
+    101629
    ],
    [
     "2026-09-25",
-    91143
+    91135
    ],
    [
     "2026-09-28",
-    88915
+    88909
    ],
    [
     "2026-09-29",
-    147522
+    147507
    ],
    [
     "2026-09-30",
-    115281
+    115269
    ],
    [
     "2026-10-01",
-    120459
+    120453
    ],
    [
     "2026-10-05",
-    106505
+    106496
    ],
    [
     "2026-10-06",
-    101856
+    101850
    ],
    [
     "2026-10-07",
-    107184
+    107173
    ],
    [
     "2026-10-08",
-    104946
+    104914
    ],
    [
     "2026-10-09",
-    91789
+    91775
    ],
    [
     "2026-10-12",
-    86906
+    86902
    ],
    [
     "2026-10-13",
-    98720
+    98701
    ],
    [
     "2026-10-14",
-    107360
+    107342
    ],
    [
     "2026-10-15",
-    107777
+    107771
    ],
    [
     "2026-10-16",
-    109493
+    109482
    ],
    [
     "2026-10-19",
-    85003
+    84992
    ],
    [
     "2026-10-21",
-    97381
+    97369
    ],
    [
     "2026-10-22",
-    93939
+    93926
    ],
    [
     "2026-10-23",
-    108930
+    108921
    ],
    [
     "2026-10-26",
-    93725
+    93719
    ],
    [
     "2026-10-27",
-    109924
+    109920
    ],
    [
     "2026-10-28",
-    120509
+    120503
    ],
    [
     "2026-10-29",
-    109572
+    109552
    ],
    [
     "2026-10-30",
-    105096
+    105088
    ],
    [
     "2026-11-02",
-    106475
+    106468
    ],
    [
     "2026-11-03",
-    118326
+    118306
    ],
    [
     "2026-11-04",
-    120639
+    120619
    ],
    [
     "2026-11-05",
-    159689
+    159638
    ],
    [
     "2026-11-06",
-    142449
+    142438
    ],
    [
     "2026-11-09",
-    111161
+    111154
    ],
    [
     "2026-11-11",
-    143746
+    143738
    ],
    [
     "2026-11-12",
-    121581
+    121574
    ],
    [
     "2026-11-13",
-    109381
+    109372
    ],
    [
     "2026-11-16",
-    102492
+    102488
    ],
    [
     "2026-11-17",
-    109428
+    109424
    ],
    [
     "2026-11-18",
-    98645
+    98641
    ],
    [
     "2026-11-19",
-    112731
+    112725
    ],
    [
     "2026-11-20",
-    120798
+    120794
    ],
    [
     "2026-11-23",
-    114695
+    114689
    ],
    [
     "2026-11-25",
-    124203
+    124199
    ],
    [
     "2026-11-26",
-    111089
+    111084
    ],
    [
     "2026-11-27",
-    104021
+    104014
    ],
    [
     "2026-11-30",
-    182461
+    182455
    ],
    [
     "2026-12-01",
-    119569
+    119564
    ],
    [
     "2026-12-02",
-    105267
+    105257
    ]
   ]
  },
@@ -10391,160 +10372,6 @@
    "name": "Capacit'e Infraprojects Limited",
    "mcap": 1410.2,
    "mcap_cat": "Micro"
-  },
-  {
-   "symbol": "CEIGALL",
-   "price": 377.05,
-   "ma": 382.69,
-   "pct": -1.47,
-   "volume": 269048,
-   "type": "near",
-   "candle": "bullish",
-   "score": 2,
-   "vol_x": 1.1,
-   "vol5": 171010,
-   "vol20": 248156,
-   "val20": 6.37,
-   "val5": 6.43,
-   "open": 368.8,
-   "high": 379.7,
-   "low": 357.0,
-   "prev_close": 368.9,
-   "chg": 2.21,
-   "rsi": 46.7,
-   "above200": true,
-   "hi52": 405.9,
-   "lo52": 222.61,
-   "from_hi": -7.1,
-   "since": 9,
-   "spark": [
-    347.55,
-    355.8,
-    370.3,
-    374.85,
-    376.4,
-    379.1,
-    380.4,
-    382.25,
-    386.8,
-    390.0,
-    373.75,
-    379.95,
-    377.2,
-    388.85,
-    382.55,
-    384.1,
-    378.55,
-    377.55,
-    382.75,
-    380.1,
-    383.95,
-    376.2,
-    372.8,
-    374.1,
-    369.0,
-    367.45,
-    383.55,
-    388.35,
-    389.0,
-    391.45,
-    393.8,
-    389.85,
-    376.9,
-    363.1,
-    376.05,
-    378.85,
-    382.55,
-    392.3,
-    390.2,
-    392.45,
-    397.2,
-    399.45,
-    386.85,
-    384.05,
-    387.75,
-    386.9,
-    394.55,
-    396.7,
-    389.05,
-    386.3,
-    387.15,
-    381.95,
-    379.4,
-    376.3,
-    374.85,
-    381.5,
-    377.95,
-    373.85,
-    368.9,
-    377.05
-   ],
-   "sparkma": [
-    338.2,
-    338.14,
-    337.94,
-    338.14,
-    338.31,
-    338.61,
-    338.98,
-    339.52,
-    340.09,
-    340.97,
-    341.71,
-    342.59,
-    343.39,
-    344.52,
-    345.57,
-    346.64,
-    347.61,
-    348.81,
-    349.93,
-    350.96,
-    351.9,
-    352.61,
-    353.36,
-    354.1,
-    354.94,
-    355.72,
-    357.17,
-    358.59,
-    360.17,
-    361.86,
-    363.58,
-    365.26,
-    366.8,
-    367.92,
-    369.36,
-    370.82,
-    372.2,
-    373.74,
-    374.93,
-    376.1,
-    377.38,
-    378.7,
-    379.65,
-    380.64,
-    381.56,
-    382.26,
-    382.81,
-    383.31,
-    383.6,
-    383.76,
-    383.91,
-    383.91,
-    383.74,
-    383.43,
-    383.45,
-    383.49,
-    383.51,
-    383.16,
-    382.85,
-    382.69
-   ],
-   "exchange": "NSE",
-   "name": "Ceigall India Limited",
-   "mcap": 6564.0,
-   "mcap_cat": "Small"
   },
   {
    "symbol": "CGPOWER",
@@ -59918,7 +59745,10 @@
    "exchange": "BSE",
    "name": "GEE LTD.",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.6,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "CIANAGRO",
@@ -60072,7 +59902,10 @@
    "exchange": "BSE",
    "name": "CIAN Agro Ind & Infra Ltd",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 2.4,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "REMAGNET",
@@ -60226,14 +60059,17 @@
    "exchange": "BSE",
    "name": "MIDWEST ENERGY LIMITED",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.98,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "ACSTECH",
    "price": 69.5,
    "ma": 69.47,
    "pct": 0.04,
-   "volume": 13037,
+   "volume": 13038,
    "type": "buy",
    "candle": "hammer",
    "score": 2,
@@ -60380,7 +60216,10 @@
    "exchange": "BSE",
    "name": "ACS TECHNOLOGIES LIMITED",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.09,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "DHRUVCA",
@@ -60534,19 +60373,22 @@
    "exchange": "BSE",
    "name": "DHRUVA CAPITAL SERVICES LTD.",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 10.38,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "UPSURGE",
    "price": 55.05,
    "ma": 55.58,
    "pct": -0.95,
-   "volume": 55374,
+   "volume": 55674,
    "type": "sell",
    "candle": "bearish",
    "score": 3,
    "vol_x": 2.4,
-   "vol5": 28517,
+   "vol5": 28577,
    "vol20": 23377,
    "val20": 0.08,
    "val5": 0.16,
@@ -60688,7 +60530,10 @@
    "exchange": "BSE",
    "name": "UPSURGE INVESTMENT & FINANCE L",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.31,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "IKOMA",
@@ -60842,35 +60687,37 @@
    "exchange": "BSE",
    "name": "IKOMA TECHNOLOGIES LIMITED",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.51,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "MON100",
-   "price": 303.44,
-   "ma": 306.6,
-   "pct": -1.03,
-   "volume": 69896,
+   "price": 300.49,
+   "ma": 306.1,
+   "pct": -1.83,
+   "volume": 38740,
    "type": "near",
    "candle": "bearish",
    "score": 0,
-   "vol_x": 1.0,
-   "vol5": 94627,
-   "vol20": 72685,
-   "val20": 1.98,
-   "val5": 2.84,
-   "open": 309.55,
-   "high": 309.97,
-   "low": 301.45,
-   "prev_close": 306.49,
-   "chg": -1.0,
-   "rsi": 51.1,
+   "vol_x": 0.5,
+   "vol5": 78128,
+   "vol20": 73707,
+   "val20": 1.88,
+   "val5": 2.36,
+   "open": 306.54,
+   "high": 306.54,
+   "low": 298.42,
+   "prev_close": 303.44,
+   "chg": -0.97,
+   "rsi": 48.6,
    "above200": true,
    "hi52": 344.7,
    "lo52": 217.73,
-   "from_hi": -12.0,
-   "since": 35,
+   "from_hi": -12.8,
+   "since": 36,
    "spark": [
-    332.2,
     329.32,
     328.83,
     323.86,
@@ -60929,10 +60776,10 @@
     294.02,
     306.97,
     306.49,
-    303.44
+    303.44,
+    300.49
    ],
    "sparkma": [
-    327.24,
     327.32,
     327.3,
     327.02,
@@ -60991,40 +60838,200 @@
     308.11,
     307.58,
     307.15,
-    306.6
+    306.6,
+    306.1
    ],
    "exchange": "BSE",
    "name": "MOTILAL OSWAL MOST SHARES NASD",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 1.17,
+   "deliv_pct": null,
+   "trades": null
+  },
+  {
+   "symbol": "MOM100",
+   "price": 67.06,
+   "ma": 64.56,
+   "pct": 3.87,
+   "volume": 56958,
+   "type": "buy",
+   "candle": "bearish",
+   "score": 0,
+   "vol_x": 1.3,
+   "vol5": 75962,
+   "vol20": 42794,
+   "val20": 0.21,
+   "val5": 0.51,
+   "open": 68.84,
+   "high": 68.84,
+   "low": 66.82,
+   "prev_close": 67.93,
+   "chg": -1.28,
+   "rsi": 58.2,
+   "above200": true,
+   "hi52": 69.37,
+   "lo52": 56.73,
+   "from_hi": -3.3,
+   "since": 19,
+   "spark": [
+    67.59,
+    67.42,
+    67.31,
+    67.31,
+    65.94,
+    66.12,
+    66.43,
+    67.1,
+    66.98,
+    66.75,
+    67.3,
+    65.98,
+    65.98,
+    64.89,
+    64.88,
+    64.35,
+    63.6,
+    63.6,
+    63.79,
+    64.61,
+    64.18,
+    62.65,
+    63.7,
+    63.52,
+    64.23,
+    64.25,
+    63.72,
+    63.9,
+    63.14,
+    63.14,
+    62.06,
+    61.57,
+    60.13,
+    60.87,
+    61.62,
+    61.96,
+    63.05,
+    62.04,
+    62.59,
+    63.14,
+    64.19,
+    65.48,
+    65.28,
+    66.06,
+    66.06,
+    66.25,
+    66.94,
+    67.18,
+    66.4,
+    66.75,
+    65.96,
+    66.8,
+    66.8,
+    66.38,
+    66.38,
+    66.89,
+    66.85,
+    67.95,
+    67.93,
+    67.06
+   ],
+   "sparkma": [
+    68.19,
+    68.2,
+    68.18,
+    68.16,
+    68.12,
+    68.08,
+    68.05,
+    68.04,
+    68.02,
+    68.0,
+    68.0,
+    67.99,
+    67.98,
+    67.92,
+    67.87,
+    67.79,
+    67.69,
+    67.6,
+    67.49,
+    67.41,
+    67.31,
+    67.18,
+    67.08,
+    66.96,
+    66.85,
+    66.75,
+    66.63,
+    66.52,
+    66.39,
+    66.26,
+    66.12,
+    65.95,
+    65.75,
+    65.57,
+    65.4,
+    65.23,
+    65.09,
+    64.93,
+    64.79,
+    64.67,
+    64.59,
+    64.52,
+    64.46,
+    64.42,
+    64.38,
+    64.36,
+    64.35,
+    64.35,
+    64.36,
+    64.37,
+    64.36,
+    64.35,
+    64.35,
+    64.34,
+    64.32,
+    64.34,
+    64.36,
+    64.43,
+    64.5,
+    64.56
+   ],
+   "exchange": "BSE",
+   "name": "MOTILAL OSWAL MUTUAL FUND - MO",
+   "mcap": null,
+   "mcap_cat": null,
+   "value_cr": 0.38,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "CPSEETF",
-   "price": 93.55,
-   "ma": 89.63,
-   "pct": 4.37,
-   "volume": 152258,
+   "price": 92.23,
+   "ma": 89.67,
+   "pct": 2.85,
+   "volume": 36458,
    "type": "buy",
-   "candle": "bullish",
-   "score": 3,
-   "vol_x": 2.6,
-   "vol5": 82701,
-   "vol20": 57962,
-   "val20": 0.44,
-   "val5": 0.77,
-   "open": 92.76,
-   "high": 93.65,
-   "low": 92.61,
-   "prev_close": 92.76,
-   "chg": 0.85,
-   "rsi": 64.6,
+   "candle": "shooting_star",
+   "score": 0,
+   "vol_x": 0.6,
+   "vol5": 89993,
+   "vol20": 63061,
+   "val20": 0.4,
+   "val5": 0.83,
+   "open": 91.73,
+   "high": 93.72,
+   "low": 91.73,
+   "prev_close": 93.55,
+   "chg": -1.41,
+   "rsi": 56.6,
    "above200": false,
    "hi52": 108.61,
    "lo52": 85.25,
-   "from_hi": -13.9,
-   "since": 19,
+   "from_hi": -15.1,
+   "since": 20,
    "spark": [
-    94.24,
     94.74,
     94.8,
     93.7,
@@ -61083,10 +61090,10 @@
     90.72,
     91.82,
     92.76,
-    93.55
+    93.55,
+    92.23
    ],
    "sparkma": [
-    94.62,
     94.6,
     94.58,
     94.52,
@@ -61145,12 +61152,16 @@
     89.58,
     89.56,
     89.59,
-    89.63
+    89.63,
+    89.67
    ],
    "exchange": "BSE",
    "name": "CPSE ETF",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.34,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "JSTL",
@@ -61304,7 +61315,10 @@
    "exchange": "BSE",
    "name": "Jeevan Scientific Technology L",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.22,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "ACEMEN",
@@ -61458,7 +61472,10 @@
    "exchange": "BSE",
    "name": "ACE MEN ENGG WORKS LIMITED",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.45,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "REGENCY",
@@ -61612,35 +61629,37 @@
    "exchange": "BSE",
    "name": "REGENCY FINCORP LIMITED",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 1.75,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "NEXT50IETF",
-   "price": 77.87,
-   "ma": 74.17,
-   "pct": 4.99,
-   "volume": 41124,
+   "price": 77.53,
+   "ma": 74.25,
+   "pct": 4.41,
+   "volume": 16633,
    "type": "buy",
    "candle": "bullish",
-   "score": 1,
-   "vol_x": 1.4,
-   "vol5": 31291,
-   "vol20": 29117,
+   "score": 2,
+   "vol_x": 0.6,
+   "vol5": 34617,
+   "vol20": 29212,
    "val20": 0.2,
-   "val5": 0.24,
-   "open": 77.23,
-   "high": 78.22,
-   "low": 77.23,
-   "prev_close": 77.45,
-   "chg": 0.54,
-   "rsi": 66.0,
+   "val5": 0.27,
+   "open": 75.92,
+   "high": 77.81,
+   "low": 75.92,
+   "prev_close": 77.87,
+   "chg": -0.44,
+   "rsi": 62.7,
    "above200": true,
    "hi52": 78.89,
    "lo52": 63.66,
-   "from_hi": -1.3,
-   "since": 19,
+   "from_hi": -1.7,
+   "since": 20,
    "spark": [
-    77.11,
     77.07,
     76.67,
     76.32,
@@ -61699,10 +61718,10 @@
     76.54,
     76.64,
     77.45,
-    77.87
+    77.87,
+    77.53
    ],
    "sparkma": [
-    77.34,
     77.39,
     77.42,
     77.42,
@@ -61761,24 +61780,28 @@
     74.0,
     74.01,
     74.08,
-    74.17
+    74.17,
+    74.25
    ],
    "exchange": "BSE",
    "name": "ICICI Prudential Mutual Fund",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.13,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "CFF",
    "price": 1018.3,
    "ma": 1025.12,
    "pct": -0.67,
-   "volume": 29744,
+   "volume": 29789,
    "type": "near",
    "candle": "bullish",
    "score": 2,
    "vol_x": 0.9,
-   "vol5": 21501,
+   "vol5": 21510,
    "vol20": 33170,
    "val20": 2.92,
    "val5": 2.11,
@@ -61920,19 +61943,22 @@
    "exchange": "BSE",
    "name": "CFF FLUID CONTROL LIMITED",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 2.94,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "TOTEM",
    "price": 143.75,
    "ma": 140.84,
    "pct": 2.07,
-   "volume": 10515,
+   "volume": 10665,
    "type": "buy",
    "candle": "bearish",
    "score": 0,
    "vol_x": 0.4,
-   "vol5": 15466,
+   "vol5": 15496,
    "vol20": 26854,
    "val20": 0.15,
    "val5": 0.22,
@@ -62074,7 +62100,10 @@
    "exchange": "BSE",
    "name": "Forbes Precision Tools and Mac",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.15,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "PURPLEFIN",
@@ -62228,19 +62257,22 @@
    "exchange": "BSE",
    "name": "Purple Finance Limited",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 0.79,
+   "deliv_pct": null,
+   "trades": null
   },
   {
    "symbol": "NSDL",
    "price": 786.65,
    "ma": 757.71,
    "pct": 3.82,
-   "volume": 284229,
+   "volume": 284405,
    "type": "buy",
    "candle": "bearish",
    "score": 0,
    "vol_x": 0.5,
-   "vol5": 503988,
+   "vol5": 504023,
    "vol20": 574537,
    "val20": 42.33,
    "val5": 39.87,
@@ -62382,7 +62414,10 @@
    "exchange": "BSE",
    "name": "National Securities Depository",
    "mcap": null,
-   "mcap_cat": null
+   "mcap_cat": null,
+   "value_cr": 22.41,
+   "deliv_pct": null,
+   "trades": null
   }
  ]
 }
