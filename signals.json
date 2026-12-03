@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T10:31:24.233497+00:00",
+ "updated": "2026-12-03T10:45:25.806165+00:00",
  "ma_period": 44,
  "ma_type": "SMA",
  "near_pct": 2,
@@ -19,12 +19,12 @@
   }
  },
  "health": {
-  "run_at": "2026-12-03T10:31:24.230810+00:00",
+  "run_at": "2026-12-03T10:45:25.803533+00:00",
   "price_date": "2026-12-03",
   "source": "intraday",
-  "scanned": 1698,
-  "skipped": 7,
-  "checked": 18,
+  "scanned": 1475,
+  "skipped": 0,
+  "checked": 0,
   "corrected": 0,
   "xcheck": {
    "date": "2026-12-02",
@@ -64,7 +64,7 @@
    ]
   }
  },
- "fetch_secs": 71,
+ "fetch_secs": 17,
  "price_date": "2026-12-03",
  "scan": {
   "NSE": {
@@ -84,18 +84,10 @@
    "signals": 389
   },
   "BSE": {
-   "listed": 1793,
-   "dropped_before_download": {
-    "low_price": 1058,
-    "low_volume": 505
-   },
-   "downloaded": 223,
-   "rejected_after_download": {
-    "not_near_average": 44,
-    "short_history": 22,
-    "low_volume": 132,
-    "low_price": 7
-   },
+   "listed": null,
+   "dropped_before_download": {},
+   "downloaded": 0,
+   "rejected_after_download": {},
    "signals": 18
   }
  },
@@ -104,30 +96,21 @@
    "NSE": "2026-12-02",
    "BSE": "2026-12-02"
   },
-  "before": 4222,
-  "after": 1705,
+  "before": 2429,
+  "after": 1475,
   "listed": {
-   "NSE": 2429,
-   "BSE": 1793
+   "NSE": 2429
   },
   "dropped": {
    "NSE": {
     "low_volume": 478,
     "low_price": 469,
     "no_trade_latest_day": 7
-   },
-   "BSE": {
-    "low_price": 1058,
-    "low_volume": 505
    }
-  },
-  "bse_name_retry": {
-   "tried": 207,
-   "recovered": 185
   }
  },
  "price_check": {
-  "checked": 18,
+  "checked": 0,
   "mismatch": 0,
   "added": 0,
   "date": {
