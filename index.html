@@ -520,7 +520,7 @@ addEventListener("resize", () => window.tipPlace());
 <script src="insights.js"></script>
 <script src="exits.js"></script>
 <script src="approach.js"></script>
-<script src="holdings.js?v=5"></script>
+<script src="holdings.js?v=6"></script>
 <script src="entity.js"></script>
 <script src="cdl.js"></script>
 <script>
@@ -942,7 +942,7 @@ function openRow(p,c,tv){const q=c.q,st=c.st,w=tv?(c.value/tv*100).toFixed(1)+"%
  <td class="cx">${q&&q.pct!=null?pcs(q.pct):"–"}</td><td><span class="tag ${st[1]}" style="margin:0">${st[0]}</span></td><td class="ac">${acts(p,c)}</td></tr>`;
  if(EXP.has(p.id))h+=`<tr class="exp"><td colspan="15">${pdetail(p,c)}${c.open&&typeof scrIns==="function"?scrIns(p.symbol,p.exchange):""}</td></tr>`;return h}
 function openCard(p,c,tv){const q=c.q,st=c.st,w=tv?(c.value/tv*100).toFixed(1):"0",L=c.L;
- return `<article class="pc"><div class="ph"><div>${entS(p.symbol,p.exchange,"<b>"+esc(p.symbol)+"</b>")}${exTag(p.exchange)}<span class="tag ${st[1]}">${st[0]}</span>${typeof inNewsBadge==="function"?inNewsBadge(p.symbol,p.exchange):""}${pName(p,c.q)?`<div class="sub">${esc(pName(p,c.q))}</div>`:""}</div>
+ return `<article class="pc"><div class="ph"><div>${entS(p.symbol,p.exchange,"<b>"+esc(p.symbol)+"</b>")}${exTag(p.exchange)}${typeof hRec==="function"?(()=>{const rec=hRec({p,c});return `<span class="tag ${rec.cls}" title="${esc(rec.why)}">${rec.label}${rec.why&&rec.label!=="Hold"?" · "+esc(rec.why):""}</span>`})():`<span class="tag ${st[1]}">${st[0]}</span>`}${typeof inNewsBadge==="function"?inNewsBadge(p.symbol,p.exchange):""}${pName(p,c.q)?`<div class="sub">${esc(pName(p,c.q))}</div>`:""}</div>
  <div style="text-align:right"><div class="ltp-box"><b>${c.px!=null?inr(c.px):"–"}</b>${q&&q.chg!=null?`<span class="ltp-chg ${pcl(q.chg)}">${sg(q.chg)}%</span>`:""}</div>${c.px!=null?`<div class="sub">${pxSrc(p,c.q)}</div>`:""}${c.unreal!=null?`<div class="${pcl(c.unreal)}" style="font-weight:600">${mny(c.unreal)} (${sg(+c.unrealPct.toFixed(2))}%)</div>`:`<div class="sub">Awaiting price</div>`}</div></div>
  <div class="fcs"><div><span>Quantity</span><b>${L.qty}</b></div><div><span>Avg cost</span><b>${inr(L.avg)}</b></div><div><span>Invested</span><b>${inr(c.invested)}</b></div><div><span>Current value</span><b>${inr(c.value)}</b></div><div><span>Today</span><b class="${c.day!=null?pcl(c.day):""}">${c.day!=null?mny(c.day):"–"}</b></div><div><span>Weight</span><b>${w}%</b></div><div><span>Strategy</span><b>${esc(hStratName(hSid(p)))}</b></div><div><span>Risk to stop</span><b>${hRisk({p,c})!=null?inr(hRisk({p,c})):"–"}</b></div><div><span>Holding</span><b>${held(c.days)}</b></div></div>
  ${pbar(withLv(p),L.avg,c.px)}<div class="pills">${q&&q.pct!=null?`<span class="c" style="--c:${q.pct<0?"var(--sell)":"var(--buy)"};--cb:${q.pct<0?"var(--sell-bg)":"var(--buy-bg)"}">${sg(q.pct)}% vs ${data.ma_period}-DMA</span>`:""}${(()=>{const v=lv(p);return (c.px!=null&&v.sl?`<span>${((c.px/v.sl-1)*100).toFixed(1)}% above ${v.slAuto?"auto ":""}stop</span>`:"")+(c.px!=null&&v.tg?`<span>${((v.tg/c.px-1)*100).toFixed(1)}% to ${v.tgAuto?"auto ":""}target</span>`:"")})()}</div>

@@ -14,6 +14,7 @@ const HC = [   // key, header, priority (1 = always shown, 4 = widest screens on
   ["val", "Current value", 1, true, (r) => r.c.value, "Current market value of your holding: Quantity × Last traded price (LTP)."],
   ["pl", "P&L", 1, true, (r) => r.c.unreal, "Unrealised Profit or Loss: Current value minus Invested amount. Locked in only when sold."],
   ["tl", "Time limit", 1, true, (r) => { const v = lv(r.p); return v.A && v.A.days_left != null ? v.A.days_left : null; }, "Trading days remaining before the strategy's time-limit exit rule triggers. Based on how long you have held vs the strategy's maximum holding period."],
+  ["rec", "Recommendation", 1, false, (r) => hRec(r).rank, "Suggested action (Hold, Watch, or Sell) based on your stop loss, profit target, time limit, and 44-DMA."],
   ["day", "Today", 2, true, (r) => r.c.day, "Change in the rupee market value of your holding today."],
   ["ret", "Return", 3, true, (r) => r.c.unrealPct, "Total percentage return on your invested capital: P&L ÷ Invested × 100."],
   ["wt", "Weight", 3, true, (r) => r.c.value, "Share of this holding in your total open portfolio market value."],
@@ -30,12 +31,25 @@ const hSave = () => wr("dma_hold_view", JSON.stringify(HS));
 const hSid = (p) => (p.strategy && typeof exStrat === "function" && exStrat(p.strategy) ? p.strategy : typeof exDefault === "function" ? exDefault() : "screener");
 const hStratName = (sid) => { const s = typeof exStrat === "function" ? exStrat(sid) : null; return ((s && s.name) || "Screener Buy").replace(/\s*\(.*\)\s*$/, ""); };
 const hRisk = (r) => { const v = lv(r.p); return v.sl && r.c.px != null ? r.c.L.qty * Math.max(0, r.c.px - v.sl) : null; };
+function hRec(r) {
+  const { p, c } = r, px = c.px, q = c.q, v = lv(p), A = v.A, x = A && A.exit;
+  if (px == null) return { label: "Wait", cls: "", why: "Awaiting price", rank: 0 };
+  if ((x && x.why === "stop" && v.slAuto) || (v.sl && px <= v.sl)) return { label: "Sell", cls: "sell", why: "Stop loss hit", rank: 5 };
+  if ((x && x.why === "time" && (v.slAuto || v.tgAuto)) || (A && !A.pending && A.days_left === 0)) return { label: "Sell", cls: "sell", why: "Time limit up", rank: 5 };
+  if ((x && x.why === "target" && v.tgAuto) || (v.tg && px >= v.tg)) return { label: "Sell", cls: "buy", why: "Target reached", rank: 4 };
+  if (v.sl && px > v.sl && (px / v.sl - 1) <= 0.03) return { label: "Watch", cls: "near", why: `${((px / v.sl - 1) * 100).toFixed(1)}% above stop`, rank: 3 };
+  if (A && !A.pending && A.days_left != null && A.days_left <= 3) return { label: "Watch", cls: "near", why: `${A.days_left}d left to exit`, rank: 3 };
+  if (q && q.pct != null && q.pct < 0) return { label: "Watch", cls: "near", why: `Below ${typeof data !== "undefined" && data.ma_period ? data.ma_period : 44}-DMA`, rank: 2 };
+  if (v.tg && px < v.tg && (v.tg / px - 1) <= 0.02) return { label: "Hold", cls: "buy", why: `${((v.tg / px - 1) * 100).toFixed(1)}% to target`, rank: 1 };
+  if (q && q.pct != null && q.pct <= (typeof data !== "undefined" && data.near_pct ? data.near_pct : 2)) return { label: "Hold", cls: "buy", why: `Near ${typeof data !== "undefined" && data.ma_period ? data.ma_period : 44}-DMA`, rank: 1 };
+  return { label: "Hold", cls: "buy", why: "On track", rank: 1 };
+}
 const hLevel = () => { const w = document.documentElement.clientWidth; return w < 1000 ? 1 : w < 1250 ? 2 : w < 1500 ? 3 : 4; };
 let HLV = 0, HW = 0, HRT = null;
 const HDROP = new Set();   // columns left out because they do not fit this screen (never the core ones, never ones you switched on)
 addEventListener("resize", () => { clearTimeout(HRT); HRT = setTimeout(() => { const w = document.documentElement.clientWidth; if (w !== HW && typeof view_ !== "undefined" && view_ === "pos") { HDROP.clear(); render(); } }, 120); });
 const hOn = (c) => (c[2] === 0 ? true : HS.cols[c[0]] != null ? HS.cols[c[0]] : !HDROP.has(c[0]) && c[2] <= hLevel());
-const HCORE = new Set(["share", "qty", "chg", "avg", "ltp", "tg", "stop", "inv", "val", "pl", "tl", "act"]);
+const HCORE = new Set(["share", "qty", "chg", "avg", "ltp", "tg", "stop", "inv", "val", "pl", "tl", "rec", "act"]);
 /* after drawing: if the table is wider than the screen, drop the least important optional column and redraw.
    HCORE columns are never auto-dropped; manually toggled-on columns (HS.cols[k] != null) are never auto-dropped. */
 function hFit() {
@@ -96,6 +110,7 @@ function hCell(k, r, tv, showRet, showChg) {
       const urgent = A.days_left <= 5;
       return `<td class="n"><span class="${urgent ? "neg" : ""}">${A.days_left} day${A.days_left === 1 ? "" : "s"}</span><small style="color:var(--mute)">${A.exit ? "" : "left"}</small></td>`;
     }
+    case "rec": { const rec = hRec(r); return `<td><span class="tag ${rec.cls}" style="margin:0">${rec.label}</span>${rec.why ? `<small>${esc(rec.why)}</small>` : ""}</td>`; }
     case "held": return `<td class="n">${held(c.days)}</td>`;
     case "status": return `<td><span class="tag ${c.st[1]}" style="margin:0">${c.st[0]}</span></td>`;
     case "act": return `<td class="ac"><button class="btn sm pri" onclick="openForm('buy','${p.id}')">Buy</button><button class="btn sm" onclick="openForm('sell','${p.id}')">Sell</button><button class="btn sm hx" onclick="toggleH('${p.id}')" aria-expanded="${EXP.has(p.id)}" aria-label="${EXP.has(p.id) ? "Hide" : "Show"} details for ${esc(p.symbol)}" title="Details">${EXP.has(p.id) ? "▴" : "▾"}</button></td>`;
@@ -142,8 +157,8 @@ function hTools() {
 }
 function hCsv() {
   const rows = POS.map((p) => ({ p, c: calc(p) })).filter((x) => x.c.open), tv = rows.reduce((a, r) => a + r.c.value, 0);
-  const H = ["Symbol", "Exchange", "Company", "Strategy", "Qty", "Day% Change", "ASP", "LTP", "Price as of", "Invested", "Current value", "P&L", "Return %", "Today", "Weight %", "Stop loss", "Stop type", "Risk to stop", "Target", "Days left", "Status", "First bought"];
+  const H = ["Symbol", "Exchange", "Company", "Strategy", "Qty", "Day% Change", "ASP", "LTP", "Price as of", "Invested", "Current value", "P&L", "Return %", "Today", "Weight %", "Stop loss", "Stop type", "Risk to stop", "Target", "Days left", "Recommendation", "Status", "First bought"];
   const q = (x) => { const s = x == null ? "" : String(x); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }, r2 = (x) => (x == null ? "" : Math.round(x * 100) / 100);
-  const lines = [H.join(",")].concat(rows.map((r) => { const { p, c } = r, v = lv(p); return [p.symbol, p.exchange, pName(p, c.q), hStratName(hSid(p)), c.L.qty, r2(c.L.avg), r2(c.px), r2(c.q && c.q.chg), pxSrc(p, c.q), r2(c.invested), r2(c.value), r2(c.unreal), r2(c.unrealPct), r2(c.day), tv ? r2(c.value / tv * 100) : "", r2(v.sl), v.slAuto ? "automatic" : "yours", r2(hRisk(r)), r2(v.tg), v.A ? v.A.days_left : "", c.st ? c.st[0] : "", c.L.since].map(q).join(","); }));
+  const lines = [H.join(",")].concat(rows.map((r) => { const { p, c } = r, v = lv(p), rec = hRec(r); return [p.symbol, p.exchange, pName(p, c.q), hStratName(hSid(p)), c.L.qty, r2(c.L.avg), r2(c.px), r2(c.q && c.q.chg), pxSrc(p, c.q), r2(c.invested), r2(c.value), r2(c.unreal), r2(c.unrealPct), r2(c.day), tv ? r2(c.value / tv * 100) : "", r2(v.sl), v.slAuto ? "automatic" : "yours", r2(hRisk(r)), r2(v.tg), v.A ? v.A.days_left : "", `${rec.label} (${rec.why})`, c.st ? c.st[0] : "", c.L.since].map(q).join(","); }));
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })); a.download = "holdings-" + todayStr() + ".csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
