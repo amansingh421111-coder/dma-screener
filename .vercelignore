@@ -2,7 +2,7 @@
 *.py
 __pycache__
 qa
-ocr/LICENSE-tesseract.js.md
+ocr
 state.json
 status.json
 nodata.json

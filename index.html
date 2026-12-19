@@ -1180,8 +1180,8 @@ async function scrDecode(file){const errs=[];
 async function scrPrep(file){const bm=await scrDecode(file);const bw=bm.naturalWidth||bm.width,bh=bm.naturalHeight||bm.height,W=1600,s=W/bw,cv=document.createElement("canvas");cv.width=W;cv.height=Math.round(bh*s);const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(bm,0,0,cv.width,cv.height);
  const im=g.getImageData(0,0,cv.width,cv.height),d=im.data;let sum=0;for(let i=0;i<d.length;i+=4){const y=.299*d[i]+.587*d[i+1]+.114*d[i+2];d[i]=d[i+1]=d[i+2]=y;sum+=y}
  if(sum/(d.length/4)<128)for(let i=0;i<d.length;i+=4){d[i]=d[i+1]=d[i+2]=255-d[i]}g.putImageData(im,0,0);return cv}
-async function scrWorker(){if(OCRW)return OCRW;if(!window.Tesseract){await new Promise((ok,no)=>{const s=document.createElement("script");s.src="/ocr/tesseract.min.js";s.onload=ok;s.onerror=()=>no(new Error("The reader could not be loaded. Check your connection."));document.head.appendChild(s)})}
- OCRW=await Tesseract.createWorker("eng",1,{workerPath:"/ocr/worker.min.js",corePath:"/ocr/",langPath:"/ocr/",workerBlobURL:false,gzip:true});return OCRW}
+async function scrWorker(){if(OCRW)return OCRW;if(!window.Tesseract){await new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=ok;s.onerror=()=>no(new Error("The reader could not be loaded. Check your connection."));document.head.appendChild(s)})}
+ OCRW=await Tesseract.createWorker("eng",1,{gzip:true});return OCRW}
 async function scrRead(file){const cv=await scrPrep(file),w=await scrWorker();await w.setParameters({tessedit_pageseg_mode:"4",tessedit_char_whitelist:"",preserve_interword_spaces:"1"});
  const res=await w.recognize(cv,{},{text:true,blocks:true}),d=res.data,lines=d.lines||((d.blocks||[]).flatMap(b=>(b.paragraphs||[]).flatMap(p=>p.lines||[])));
  const r=scrParse(d.text);
